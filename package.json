@@ -55,7 +55,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
@@ -64,7 +64,7 @@
     "test": "vitest run",
     "gallery": "yarn build && node scripts/gallery.js",
     "start": "node dist/cli.js",
-    "prepare": "[ -d node_modules/typescript ] && tsc -p tsconfig.build.json || true",
+    "prepare": "[ -d node_modules/typescript ] && node --run build || true",
     "prepublishOnly": "yarn build"
   },
   "dependencies": {
